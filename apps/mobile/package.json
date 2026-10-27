@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
+    "@tanstack/react-query": "^5.105.0",
     "expo": "~57.0.26",
     "expo-constants": "~57.0.21",
     "expo-dev-client": "~57.0.20",
