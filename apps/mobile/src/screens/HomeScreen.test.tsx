@@ -14,6 +14,16 @@ import HomeScreen from './HomeScreen';
 jest.mock('../auth/AuthProvider', () => ({ useAuth: jest.fn() }));
 // Only the imperative router is used; no navigator needed in the test.
 jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
+// Home's tests are about Home. The list is replaced by a marker; AccountList
+// has its own tests, against a real query cache.
+jest.mock('./AccountList', () => {
+  const { createElement } = jest.requireActual('react');
+  const { Text } = jest.requireActual('react-native');
+  return {
+    __esModule: true,
+    default: () => createElement(Text, null, 'account list'),
+  };
+});
 
 async function renderWith(overrides: Partial<AuthContextValue> = {}) {
   jest
@@ -31,11 +41,13 @@ beforeEach(() => {
 });
 
 describe('HomeScreen', () => {
-  it('shows the signed-in placeholder with Sign out available', async () => {
+  it('shows the accounts title, the account list, and Sign out', async () => {
     await renderWith();
 
-    expect(screen.getByRole('header', { name: 'NeoBank' })).toBeOnTheScreen();
-    expect(screen.getByText(/signed in/)).toBeOnTheScreen();
+    expect(
+      screen.getByRole('header', { name: 'Your accounts' }),
+    ).toBeOnTheScreen();
+    expect(screen.getByText('account list')).toBeOnTheScreen();
     expect(signOutButton()).toBeEnabled();
   });
 

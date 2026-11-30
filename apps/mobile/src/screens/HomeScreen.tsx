@@ -3,11 +3,14 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { useAuth } from '../auth/AuthProvider';
+import { colors, radius, spacing } from '../ui/theme';
+import AccountList from './AccountList';
 
 /**
- * Signed in and unlocked. Step 2 placeholder: the accounts dashboard
- * replaces the body in Step 3. Sign out needs no navigation: the provider
- * goes to signedOut and the router's guards move to Login.
+ * Signed in and unlocked: the accounts dashboard. Home owns the layout and
+ * Sign out; AccountList owns the accounts data (useAccounts via the query
+ * cache). Sign out needs no navigation: the provider goes to signedOut,
+ * the router's guards move to Login, and the cache is emptied.
  */
 export default function HomeScreen() {
   const { signOut } = useAuth();
@@ -26,11 +29,11 @@ export default function HomeScreen() {
     <SafeAreaView style={styles.screen}>
       <View style={styles.body}>
         <Text style={styles.title} accessibilityRole="header">
-          NeoBank
+          Your accounts
         </Text>
-        <Text style={styles.subtitle}>
-          You’re signed in. Your accounts will appear here.
-        </Text>
+
+        <AccountList />
+
         {__DEV__ && (
           <Pressable
             onPress={() => router.push('/diagnostics')}
@@ -61,23 +64,22 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
-    paddingHorizontal: 24,
-    paddingBottom: 24,
+    backgroundColor: colors.background,
+    paddingHorizontal: spacing.xl,
+    paddingBottom: spacing.xl,
   },
-  body: { flex: 1, justifyContent: 'center', gap: 12 },
-  title: { fontSize: 28, fontWeight: '700', color: '#111827' },
-  subtitle: { fontSize: 16, lineHeight: 22, color: '#4B5563' },
+  body: { flex: 1, gap: spacing.md, paddingTop: spacing.lg },
+  title: { fontSize: 28, fontWeight: '700', color: colors.ink },
   linkButton: { height: 48, justifyContent: 'center', alignSelf: 'flex-start' },
-  linkText: { color: '#1D4ED8', fontSize: 16, fontWeight: '500' },
+  linkText: { color: colors.primary, fontSize: 16, fontWeight: '500' },
   button: {
     height: 52,
-    borderRadius: 12,
+    borderRadius: radius.md,
     borderWidth: 1,
-    borderColor: '#D1D5DB',
+    borderColor: colors.inputBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
   buttonDimmed: { opacity: 0.6 },
-  buttonText: { color: '#111827', fontSize: 16, fontWeight: '600' },
+  buttonText: { color: colors.ink, fontSize: 16, fontWeight: '600' },
 });
