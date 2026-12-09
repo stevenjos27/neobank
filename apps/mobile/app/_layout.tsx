@@ -1,10 +1,15 @@
+import { useEffect } from 'react';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { Stack } from 'expo-router';
 import { createAuthClient } from '../src/auth/auth-client';
 import { API_URL } from '../src/config/env';
 import { secureTokenStore } from '../src/auth/secure-token-store';
 import { AuthProvider, useAuth } from '../src/auth/AuthProvider';
 import { deviceAuth } from '../src/auth/device-auth';
+import { bindAppFocus, createQueryClient } from '../src/data/query-client';
+import { bindCacheToSession } from '../src/data/session-cache';
 import { ActivityIndicator, View, StyleSheet } from 'react-native';
+import { colors } from '../src/ui/theme';
 
 /**
  * Composition root: the only module that wires real implementations
@@ -21,11 +26,30 @@ const authClient = createAuthClient({
   store: secureTokenStore,
 });
 
+/**
+ * ONE query cache for the app's lifetime, scoped to the current session:
+ * bindCacheToSession (below) empties it on every sign-in and sign-out.
+ */
+const queryClient = createQueryClient();
+
 export default function RootLayout() {
+  // Once, for the app's lifetime: AppState → query focus, and session
+  // changes → empty cache. Cleanup detaches both (e.g. on Fast Refresh).
+  useEffect(() => {
+    const unbindFocus = bindAppFocus();
+    const unbindCache = bindCacheToSession(authClient, queryClient);
+    return () => {
+      unbindFocus();
+      unbindCache();
+    };
+  }, []);
+
   return (
-    <AuthProvider client={authClient} deviceAuth={deviceAuth}>
-      <RootNavigator />
-    </AuthProvider>
+    <QueryClientProvider client={queryClient}>
+      <AuthProvider client={authClient} deviceAuth={deviceAuth}>
+        <RootNavigator />
+      </AuthProvider>
+    </QueryClientProvider>
   );
 }
 
@@ -65,6 +89,14 @@ function RootNavigator() {
 
       <Stack.Protected guard={signedIn && !locked}>
         <Stack.Screen name="index" />
+        <Stack.Screen
+          name="accounts/[id]"
+          options={{
+            headerShown: true,
+            title: 'Transactions',
+            headerBackTitle: 'Accounts',
+          }}
+        />
         <Stack.Protected guard={__DEV__}>
           <Stack.Screen name="diagnostics" />
         </Stack.Protected>
@@ -78,6 +110,6 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.background,
   },
 });

@@ -12,9 +12,18 @@
  * jest-expo installs Expo's runtime globals (its setup requires
  * expo/src/winter), so tests here use Expo's TextDecoder polyfill — the same
  * one Hermes uses on the phone — not Node's.
+ *
+ * testTimeout 15 s, not Jest's 5 s default: React Native loads FlatList and
+ * its dependencies lazily, on first render, and with no transform cache (CI)
+ * Babel compiles them inside whichever test renders a list first. Measured
+ * 9 Dec: 3.4–3.6 s on an M-series Mac with --no-cache (about 0.2 s warm),
+ * and over 5 s on GitHub's runner, where two suites timed out. Assertions
+ * still fail fast: findBy* gives up after 1 s with a readable message, so
+ * this limit only bounds a test stuck outside any assertion.
  */
 module.exports = {
   preset: 'jest-expo',
+  testTimeout: 15000,
   moduleNameMapper: {
     '^@neobank/utils$': '<rootDir>/../../libs/utils/src/index.ts',
     '^@neobank/contracts$': '<rootDir>/../../libs/contracts/src/index.ts',

@@ -9,6 +9,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '../auth/AuthProvider';
 import type { UnlockOutcome } from '../auth/device-auth';
+import { colors, opacity, radius, spacing, type } from '../ui/theme';
 
 /** What to tell the user after a prompt that did not unlock. */
 export function unlockMessage(outcome: UnlockOutcome | null): string | null {
@@ -113,7 +114,7 @@ export default function UnlockScreen() {
           >
             {prompting ? (
               <ActivityIndicator
-                color="#FFFFFF"
+                color={colors.onPrimary}
                 accessibilityLabel="Waiting for unlock"
               />
             ) : (
@@ -138,28 +139,28 @@ export default function UnlockScreen() {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
-    paddingHorizontal: 24,
-    paddingBottom: 24,
+    backgroundColor: colors.background,
+    paddingHorizontal: spacing.xl,
+    paddingBottom: spacing.xl,
   },
-  body: { flex: 1, justifyContent: 'center', gap: 12 },
-  title: { fontSize: 24, fontWeight: '600', color: '#111827' },
-  subtitle: { fontSize: 16, lineHeight: 22, color: '#4B5563' },
-  error: { fontSize: 14, color: '#B91C1C' },
+  body: { flex: 1, justifyContent: 'center', gap: spacing.md },
+  title: type.title,
+  subtitle: type.body,
+  error: type.error,
   button: {
     height: 52,
-    borderRadius: 12,
-    backgroundColor: '#1D4ED8',
+    borderRadius: radius.md,
+    backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  buttonDimmed: { opacity: 0.6 },
-  buttonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '600' },
+  buttonDimmed: { opacity: opacity.dimmed },
+  buttonText: { ...type.button, color: colors.onPrimary },
   linkButton: {
     height: 48,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 8,
+    marginTop: spacing.sm,
   },
-  linkText: { color: '#1D4ED8', fontSize: 16, fontWeight: '500' },
+  linkText: { color: colors.primary, fontSize: 16, fontWeight: '500' },
 });

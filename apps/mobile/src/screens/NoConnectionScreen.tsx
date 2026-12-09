@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '../auth/AuthProvider';
+import { colors, opacity, radius, spacing, type } from '../ui/theme';
 
 /**
  * Launch only: there is a stored session, but the server could not be
@@ -50,7 +51,10 @@ export default function NoConnectionScreen() {
         ]}
       >
         {retrying ? (
-          <ActivityIndicator color="#FFFFFF" accessibilityLabel="Retrying" />
+          <ActivityIndicator
+            color={colors.onPrimary}
+            accessibilityLabel="Retrying"
+          />
         ) : (
           <Text style={styles.buttonText}>Try again</Text>
         )}
@@ -62,20 +66,20 @@ export default function NoConnectionScreen() {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
-    paddingHorizontal: 24,
-    paddingBottom: 24,
+    backgroundColor: colors.background,
+    paddingHorizontal: spacing.xl,
+    paddingBottom: spacing.xl,
   },
-  body: { flex: 1, justifyContent: 'center', gap: 12 },
-  title: { fontSize: 24, fontWeight: '600', color: '#111827' },
-  message: { fontSize: 16, lineHeight: 22, color: '#4B5563' },
+  body: { flex: 1, justifyContent: 'center', gap: spacing.md },
+  title: type.title,
+  message: type.body,
   button: {
     height: 52,
-    borderRadius: 12,
-    backgroundColor: '#1D4ED8',
+    borderRadius: radius.md,
+    backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  buttonDimmed: { opacity: 0.7 },
-  buttonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '600' },
+  buttonDimmed: { opacity: opacity.dimmed },
+  buttonText: { ...type.button, color: colors.onPrimary },
 });
