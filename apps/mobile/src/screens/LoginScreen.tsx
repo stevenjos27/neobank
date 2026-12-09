@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '../auth/AuthProvider';
+import { colors, radius, spacing, type } from '../ui/theme';
 import { LoginFailedError, NetworkError } from '../auth/auth-client';
 
 /**
@@ -128,7 +129,7 @@ export default function LoginScreen() {
         >
           {submitting ? (
             <ActivityIndicator
-              color="#FFFFFF"
+              color={colors.onPrimary}
               accessibilityLabel="Signing in"
             />
           ) : (
@@ -143,36 +144,36 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
-    paddingHorizontal: 24,
-    paddingBottom: 24,
+    backgroundColor: colors.background,
+    paddingHorizontal: spacing.xl,
+    paddingBottom: spacing.xl,
   },
   flex: { flex: 1 },
-  body: { flex: 1, justifyContent: 'center', gap: 8 },
-  title: {
-    fontSize: 24,
-    fontWeight: '600',
-    color: '#111827',
-    marginBottom: 16,
+  body: { flex: 1, justifyContent: 'center', gap: spacing.sm },
+  title: { ...type.title, marginBottom: spacing.lg },
+  label: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: colors.label,
+    marginTop: spacing.sm,
   },
-  label: { fontSize: 14, fontWeight: '500', color: '#374151', marginTop: 8 },
   input: {
     height: 48,
     borderWidth: 1,
-    borderColor: '#D1D5DB',
-    borderRadius: 10,
+    borderColor: colors.inputBorder,
+    borderRadius: radius.sm,
     paddingHorizontal: 14,
     fontSize: 16,
-    color: '#111827',
+    color: colors.ink,
   },
-  error: { fontSize: 14, color: '#B91C1C', marginTop: 8 },
+  error: { fontSize: 14, color: colors.error, marginTop: spacing.sm },
   button: {
     height: 52,
-    borderRadius: 12,
-    backgroundColor: '#1D4ED8',
+    borderRadius: radius.md,
+    backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
   buttonDimmed: { opacity: 0.6 },
-  buttonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '600' },
+  buttonText: { color: colors.onPrimary, fontSize: 16, fontWeight: '600' },
 });

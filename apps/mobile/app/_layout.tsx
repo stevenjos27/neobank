@@ -9,6 +9,7 @@ import { deviceAuth } from '../src/auth/device-auth';
 import { bindAppFocus, createQueryClient } from '../src/data/query-client';
 import { bindCacheToSession } from '../src/data/session-cache';
 import { ActivityIndicator, View, StyleSheet } from 'react-native';
+import { colors } from '../src/ui/theme';
 
 /**
  * Composition root: the only module that wires real implementations
@@ -109,6 +110,6 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.background,
   },
 });
