@@ -88,6 +88,14 @@ function RootNavigator() {
 
       <Stack.Protected guard={signedIn && !locked}>
         <Stack.Screen name="index" />
+        <Stack.Screen
+          name="accounts/[id]"
+          options={{
+            headerShown: true,
+            title: 'Transactions',
+            headerBackTitle: 'Accounts',
+          }}
+        />
         <Stack.Protected guard={__DEV__}>
           <Stack.Screen name="diagnostics" />
         </Stack.Protected>

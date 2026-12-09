@@ -14,14 +14,23 @@ import HomeScreen from './HomeScreen';
 jest.mock('../auth/AuthProvider', () => ({ useAuth: jest.fn() }));
 // Only the imperative router is used; no navigator needed in the test.
 jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
-// Home's tests are about Home. The list is replaced by a marker; AccountList
-// has its own tests, against a real query cache.
+// Home's tests are about Home. The list is replaced by one button that
+// reports a fixed account through onOpen, exactly as a tapped card would;
+// AccountList has its own tests, against a real query cache.
 jest.mock('./AccountList', () => {
   const { createElement } = jest.requireActual('react');
-  const { Text } = jest.requireActual('react-native');
+  const { Pressable, Text } = jest.requireActual('react-native');
   return {
     __esModule: true,
-    default: () => createElement(Text, null, 'account list'),
+    default: ({ onOpen }: { onOpen?: (account: { id: string }) => void }) =>
+      createElement(
+        Pressable,
+        {
+          accessibilityRole: 'button',
+          onPress: () => onOpen?.({ id: 'acc-1' }),
+        },
+        createElement(Text, null, 'account list'),
+      ),
   };
 });
 
@@ -77,5 +86,17 @@ describe('HomeScreen', () => {
     );
 
     expect(router.push).toHaveBeenCalledWith('/diagnostics');
+  });
+
+  it('tapping an account opens its ledger, passing only the account id', async () => {
+    await renderWith();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'account list' }));
+
+    expect(router.push).toHaveBeenCalledTimes(1);
+    expect(router.push).toHaveBeenCalledWith({
+      pathname: '/accounts/[id]',
+      params: { id: 'acc-1' },
+    });
   });
 });

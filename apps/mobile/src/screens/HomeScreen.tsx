@@ -32,7 +32,14 @@ export default function HomeScreen() {
           Your accounts
         </Text>
 
-        <AccountList />
+        <AccountList
+          onOpen={(account) =>
+            router.push({
+              pathname: '/accounts/[id]',
+              params: { id: account.id },
+            })
+          }
+        />
 
         {__DEV__ && (
           <Pressable
