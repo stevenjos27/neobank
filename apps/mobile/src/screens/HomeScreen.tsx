@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { useAuth } from '../auth/AuthProvider';
-import { colors, radius, spacing } from '../ui/theme';
+import { colors, opacity, radius, spacing, type } from '../ui/theme';
 import AccountList from './AccountList';
 
 /**
@@ -87,6 +87,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  buttonDimmed: { opacity: 0.6 },
-  buttonText: { color: colors.ink, fontSize: 16, fontWeight: '600' },
+  buttonDimmed: { opacity: opacity.dimmed },
+  buttonText: { ...type.button, color: colors.ink },
 });

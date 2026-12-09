@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '../auth/AuthProvider';
-import { colors, radius, spacing, type } from '../ui/theme';
+import { colors, opacity, radius, spacing, type } from '../ui/theme';
 import { LoginFailedError, NetworkError } from '../auth/auth-client';
 
 /**
@@ -166,7 +166,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: colors.ink,
   },
-  error: { fontSize: 14, color: colors.error, marginTop: spacing.sm },
+  error: { ...type.error, marginTop: spacing.sm },
   button: {
     height: 52,
     borderRadius: radius.md,
@@ -174,6 +174,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  buttonDimmed: { opacity: 0.6 },
-  buttonText: { color: colors.onPrimary, fontSize: 16, fontWeight: '600' },
+  buttonDimmed: { opacity: opacity.dimmed },
+  buttonText: { ...type.button, color: colors.onPrimary },
 });

@@ -9,7 +9,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '../auth/AuthProvider';
 import type { UnlockOutcome } from '../auth/device-auth';
-import { colors, radius, spacing, type } from '../ui/theme';
+import { colors, opacity, radius, spacing, type } from '../ui/theme';
 
 /** What to tell the user after a prompt that did not unlock. */
 export function unlockMessage(outcome: UnlockOutcome | null): string | null {
@@ -146,7 +146,7 @@ const styles = StyleSheet.create({
   body: { flex: 1, justifyContent: 'center', gap: spacing.md },
   title: type.title,
   subtitle: type.body,
-  error: { fontSize: 14, color: colors.error },
+  error: type.error,
   button: {
     height: 52,
     borderRadius: radius.md,
@@ -154,8 +154,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  buttonDimmed: { opacity: 0.6 },
-  buttonText: { color: colors.onPrimary, fontSize: 16, fontWeight: '600' },
+  buttonDimmed: { opacity: opacity.dimmed },
+  buttonText: { ...type.button, color: colors.onPrimary },
   linkButton: {
     height: 48,
     alignItems: 'center',

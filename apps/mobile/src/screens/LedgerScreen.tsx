@@ -242,6 +242,6 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.lg,
   },
   action: { paddingVertical: spacing.sm, paddingHorizontal: spacing.lg },
-  actionText: { color: colors.primary, fontSize: 16, fontWeight: '600' },
+  actionText: { ...type.button, color: colors.primary },
   stale: { fontSize: 13, color: colors.error },
 });

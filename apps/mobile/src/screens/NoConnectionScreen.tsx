@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '../auth/AuthProvider';
-import { colors, radius, spacing, type } from '../ui/theme';
+import { colors, opacity, radius, spacing, type } from '../ui/theme';
 
 /**
  * Launch only: there is a stored session, but the server could not be
@@ -80,6 +80,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  buttonDimmed: { opacity: 0.7 },
-  buttonText: { color: colors.onPrimary, fontSize: 16, fontWeight: '600' },
+  buttonDimmed: { opacity: opacity.dimmed },
+  buttonText: { ...type.button, color: colors.onPrimary },
 });

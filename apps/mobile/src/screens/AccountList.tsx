@@ -12,7 +12,7 @@ import type { Account } from '@neobank/contracts';
 import { formatPaise } from '@neobank/utils';
 import { NetworkError } from '../auth/auth-client';
 import { useAccounts } from '../data/accounts';
-import { colors, radius, spacing, type } from '../ui/theme';
+import { colors, opacity, radius, spacing, type } from '../ui/theme';
 
 const TYPE_LABEL: Record<Account['type'], string> = {
   SAVINGS: 'Savings account',
@@ -142,7 +142,7 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
     gap: spacing.sm,
   },
-  cardPressed: { opacity: 0.7 },
+  cardPressed: { opacity: opacity.dimmed },
   cardRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -150,6 +150,6 @@ const styles = StyleSheet.create({
   },
   cardLabel: { fontSize: 15, fontWeight: '500', color: colors.label },
   retry: { paddingVertical: spacing.sm, paddingHorizontal: spacing.lg },
-  retryText: { color: colors.primary, fontSize: 16, fontWeight: '600' },
+  retryText: { ...type.button, color: colors.primary },
   stale: { fontSize: 13, color: colors.error, marginBottom: spacing.sm },
 });

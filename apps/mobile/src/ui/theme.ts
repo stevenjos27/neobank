@@ -34,6 +34,11 @@ export const radius = {
   md: 12,
 } as const;
 
+/** Feedback on a pressed or disabled control: every button and tappable card. */
+export const opacity = {
+  dimmed: 0.6,
+} as const;
+
 // StyleSheet.create (not `as const`): it checks each entry against RN's
 // TextStyle and keeps fontVariant a mutable array, which TextStyle requires.
 export const type = StyleSheet.create({
@@ -43,4 +48,8 @@ export const type = StyleSheet.create({
   // Money: tabular digits so amounts line up in a column, whatever the digits.
   amount: { fontSize: 16, fontWeight: '600', color: colors.ink, fontVariant: ['tabular-nums'] },
   amountLarge: { fontSize: 32, fontWeight: '700', color: colors.ink, fontVariant: ['tabular-nums'] },
+  // Button and link labels. No colour: it depends on what the label sits on
+  // (onPrimary on a filled button, primary for a text link, ink on an outline).
+  button: { fontSize: 16, fontWeight: '600' },
+  error: { fontSize: 14, color: colors.error },
 });
